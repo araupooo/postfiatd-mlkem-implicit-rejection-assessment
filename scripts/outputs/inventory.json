@@ -1,0 +1,190 @@
+{
+  "amendments_registered": 107,
+  "bytes_scanned": 28175502,
+  "conan_requires": [
+    "boost/1.83.0",
+    "date/3.0.4",
+    "doctest/2.4.11",
+    "grpc/1.50.1",
+    "jemalloc/5.3.0",
+    "libarchive/3.8.1",
+    "lz4/1.10.0",
+    "nudb/2.0.9",
+    "openssl/1.1.1w",
+    "protobuf/3.21.12",
+    "rocksdb/10.0.1",
+    "soci/4.0.3",
+    "sqlite3/3.49.1",
+    "xxhash/0.8.3",
+    "zlib/1.3.1"
+  ],
+  "encapsulate_hits": [
+    [
+      "docs/consensus.md",
+      394
+    ],
+    [
+      "docs/consensus.md",
+      540
+    ],
+    [
+      "include/xrpl/ledger/CachedView.h",
+      177
+    ],
+    [
+      "src/test/app/XChain_test.cpp",
+      47
+    ],
+    [
+      "src/test/app/XChain_test.cpp",
+      50
+    ],
+    [
+      "src/xrpld/conditions/detail/utils.h",
+      42
+    ],
+    [
+      "src/xrpld/consensus/ConsensusTypes.h",
+      272
+    ],
+    [
+      "src/xrpld/rpc/handlers/BookOffers.cpp",
+      41
+    ],
+    [
+      "src/xrpld/rpc/handlers/Reservations.cpp",
+      43
+    ]
+  ],
+  "external_dirs": [
+    "antithesis-sdk",
+    "ed25519-donna",
+    "secp256k1"
+  ],
+  "facts": {
+    "cipher_list": {
+      "line": 104,
+      "text": "std::string const defaultCipherList = \"TLSv1.2:!CBC:!DSS:!PSK:!eNULL:!aNULL\";"
+    },
+    "dh_params": {
+      "line": 70,
+      "text": "These were generated using the OpenSSL command: `openssl dhparam 2048`"
+    },
+    "grpc_creds": {
+      "line": 572,
+      "text": "serverAddress_, grpc::InsecureServerCredentials(), &port);"
+    },
+    "handshake_shared": {
+      "line": 148,
+      "text": "auto const cookie1 = hashLastMessage(ssl.native_handle(), SSL_get_finished);"
+    },
+    "handshake_sig": {
+      "line": 205,
+      "text": "h.insert(\"Session-Signature\", base64_encode(sig.data(), sig.size()));"
+    },
+    "keytype_ed": {
+      "line": 30,
+      "text": "ed25519 = 1,"
+    },
+    "keytype_enum": {
+      "line": 28,
+      "text": "enum class KeyType {"
+    },
+    "keytype_secp": {
+      "line": 29,
+      "text": "secp256k1 = 0,"
+    },
+    "node_identity": {
+      "line": 54,
+      "text": "auto secretKey = generateSecretKey(KeyType::secp256k1, *seed);"
+    },
+    "openssl_cmake": {
+      "line": 88,
+      "text": "find_package(OpenSSL 1.1.1 REQUIRED)"
+    },
+    "openssl_pin": {
+      "line": 30,
+      "text": "'openssl/1.1.1w',"
+    },
+    "proto_pubkey": {
+      "line": 80,
+      "text": "message TMPublicKey {"
+    },
+    "rsa_bits": {
+      "line": 66,
+      "text": "int defaultRSAKeyBits = 2048;"
+    },
+    "tls_options": {
+      "line": 357,
+      "text": "boost::asio::ssl::context::no_tlsv1_1 |"
+    },
+    "tmp_dh": {
+      "line": 369,
+      "text": "c->use_tmp_dh({std::addressof(detail::defaultDH), sizeof(defaultDH)});"
+    }
+  },
+  "files_scanned": 1783,
+  "lattice_hits": [
+    [
+      "external/secp256k1/src/scalar_impl.h",
+      102
+    ],
+    [
+      "external/secp256k1/src/scalar_impl.h",
+      102
+    ],
+    [
+      "external/secp256k1/tools/tests_wycheproof_generate.py",
+      2
+    ]
+  ],
+  "mlkem_content_hits": [],
+  "mlkem_path_hits": [],
+  "pattern_content_hits": {
+    "encapsulate/decapsulate": 9,
+    "fips-203": 0,
+    "kyber": 0,
+    "lattice": 3,
+    "liboqs/oqs": 0,
+    "ml-dsa/dilithium": 0,
+    "ml-kem": 0,
+    "mlkem": 0,
+    "post-quantum": 0,
+    "quantum": 0,
+    "shared-secret": 49,
+    "slh-dsa/sphincs": 0,
+    "tls-group-config": 0,
+    "x25519/x448": 0
+  },
+  "pattern_path_hits": {
+    "encapsulate/decapsulate": 0,
+    "fips-203": 0,
+    "kyber": 0,
+    "lattice": 0,
+    "liboqs/oqs": 0,
+    "ml-dsa/dilithium": 0,
+    "ml-kem": 0,
+    "mlkem": 0,
+    "post-quantum": 0,
+    "quantum": 0,
+    "shared-secret": 0,
+    "slh-dsa/sphincs": 0,
+    "tls-group-config": 0,
+    "x25519/x448": 0
+  },
+  "pinned_commit": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "pq_amendments": [],
+  "surface_file_counts": {
+    ".github/ (CI)": 10,
+    "cfg/ (config examples)": 17,
+    "cmake/ + CMakeLists.txt (build)": 21,
+    "conanfile.py + conan/ (dependencies)": 3,
+    "docs/": 56,
+    "external/ (vendored libraries)": 214,
+    "include/ (excluding proto/)": 287,
+    "include/xrpl/proto/ (protobuf)": 9,
+    "root files": 15,
+    "scripts/ + bin/ + tests/": 18,
+    "src/ (daemon + library + tests)": 1133
+  }
+}

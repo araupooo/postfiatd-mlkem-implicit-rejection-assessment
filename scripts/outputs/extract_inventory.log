@@ -1,0 +1,20 @@
+extract_inventory: pinned commit 0085a1ff885d6a446369cf73a4430f75af22be55
+extract_inventory: files scanned 1783 bytes 28175502
+extract_inventory: pattern ml-kem content_hits=0 path_hits=0
+extract_inventory: pattern mlkem content_hits=0 path_hits=0
+extract_inventory: pattern kyber content_hits=0 path_hits=0
+extract_inventory: pattern fips-203 content_hits=0 path_hits=0
+extract_inventory: pattern encapsulate/decapsulate content_hits=9 path_hits=0
+extract_inventory: pattern post-quantum content_hits=0 path_hits=0
+extract_inventory: pattern quantum content_hits=0 path_hits=0
+extract_inventory: pattern ml-dsa/dilithium content_hits=0 path_hits=0
+extract_inventory: pattern slh-dsa/sphincs content_hits=0 path_hits=0
+extract_inventory: pattern liboqs/oqs content_hits=0 path_hits=0
+extract_inventory: pattern lattice content_hits=3 path_hits=0
+extract_inventory: pattern x25519/x448 content_hits=0 path_hits=0
+extract_inventory: pattern shared-secret content_hits=49 path_hits=0
+extract_inventory: pattern tls-group-config content_hits=0 path_hits=0
+extract_inventory: mlkem verdict ABSENT content_hits=0 path_hits=0
+extract_inventory: amendments 107 pq_amendments 0
+extract_inventory: inventory.md sha256 219ef563d18920f356af9f85cb4d5fa76d02a1e0a34cc50be6828a23876fa774
+extract_inventory: ALL CHECKS PASSED
