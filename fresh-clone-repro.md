@@ -4,8 +4,8 @@ From a clean checkout of this pack (no vendor directory, no cached
 outputs):
 
 ```sh
-git clone <PACK_REPO_URL>
-cd <PACK_REPO>/scripts
+git clone https://github.com/araupooo/postfiatd-mlkem-implicit-rejection-assessment
+cd postfiatd-mlkem-implicit-rejection-assessment/scripts
 sh run_all.sh --verify-digests
 ```
 

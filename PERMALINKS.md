@@ -11,13 +11,13 @@ Pinned postfiatd commit: `0085a1ff885d6a446369cf73a4430f75af22be55`
 - Full per-fact permalinks: `mlkem-path-inventory.md` sections 3-5.
 
 Pack repository (filled at publish time):
-- Repository: <PACK_REPO_URL>
-- Pack commit: <PACK_COMMIT>
-- Report: <PACK_REPO_URL>/blob/<PACK_COMMIT>/assessment-report.md
-- Inventory: <PACK_REPO_URL>/blob/<PACK_COMMIT>/mlkem-path-inventory.md
-- Claim index: <PACK_REPO_URL>/blob/<PACK_COMMIT>/claim-evidence-index.md
-- Harness log (raw): https://raw.githubusercontent.com/<PACK_OWNER>/<PACK_REPO>/<PACK_COMMIT>/scripts/outputs/mlkem_harness.log
-- Extractor log (raw): https://raw.githubusercontent.com/<PACK_OWNER>/<PACK_REPO>/<PACK_COMMIT>/scripts/outputs/extract_inventory.log
-- Digest manifest (raw): https://raw.githubusercontent.com/<PACK_OWNER>/<PACK_REPO>/<PACK_COMMIT>/scripts/outputs/SHA256SUMS
-- CI run: <CI_RUN_URL>
-- Landing page: <PACK_PAGES_URL>
+- Repository: https://github.com/araupooo/postfiatd-mlkem-implicit-rejection-assessment
+- Pack commit: 529706d4343f4d7320e762a2067a5cde998c263d
+- Report: https://github.com/araupooo/postfiatd-mlkem-implicit-rejection-assessment/blob/529706d4343f4d7320e762a2067a5cde998c263d/assessment-report.md
+- Inventory: https://github.com/araupooo/postfiatd-mlkem-implicit-rejection-assessment/blob/529706d4343f4d7320e762a2067a5cde998c263d/mlkem-path-inventory.md
+- Claim index: https://github.com/araupooo/postfiatd-mlkem-implicit-rejection-assessment/blob/529706d4343f4d7320e762a2067a5cde998c263d/claim-evidence-index.md
+- Harness log (raw): https://raw.githubusercontent.com/araupooo/postfiatd-mlkem-implicit-rejection-assessment/529706d4343f4d7320e762a2067a5cde998c263d/scripts/outputs/mlkem_harness.log
+- Extractor log (raw): https://raw.githubusercontent.com/araupooo/postfiatd-mlkem-implicit-rejection-assessment/529706d4343f4d7320e762a2067a5cde998c263d/scripts/outputs/extract_inventory.log
+- Digest manifest (raw): https://raw.githubusercontent.com/araupooo/postfiatd-mlkem-implicit-rejection-assessment/529706d4343f4d7320e762a2067a5cde998c263d/scripts/outputs/SHA256SUMS
+- CI run: https://github.com/araupooo/postfiatd-mlkem-implicit-rejection-assessment/actions/runs/48994029201
+- Landing page: https://araupooo.github.io/postfiatd-mlkem-implicit-rejection-assessment/
