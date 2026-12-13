@@ -1,44 +1,50 @@
-name: CI
-
-on:
-  push:
-    branches: [main, master]
-  pull_request:
-  workflow_dispatch:
-
+name: mlkem-implicit-rejection-pack
+on: [push, pull_request]
 jobs:
-  assess:
+  verify:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: Run the suite (digest verify, inventory regeneration, mlkem harness, tamper test)
+      - name: Verify full SHA-256 manifest (stdlib only)
+        run: python3 scripts/verify_digests.py
+      - name: Inventory pinned postfiatd (deterministic verdicts)
         run: |
-          set -o pipefail
-          cd scripts
-          sh run_all.sh --verify-digests 2>&1 | tee outputs/run_all.log
-      - name: Upload unedited logs
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: run-logs
-          path: scripts/outputs/
-          if-no-files-found: error
-
-  pages:
-    needs: assess
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
-    runs-on: ubuntu-24.04
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          git init -q /tmp/postfiatd
+          git -C /tmp/postfiatd remote add origin https://github.com/postfiatorg/postfiatd.git
+          git -C /tmp/postfiatd fetch -q --depth 1 origin 0085a1ff885d6a446369cf73a4430f75af22be55
+          git -C /tmp/postfiatd checkout -q FETCH_HEAD
+          python3 scripts/inventory.py /tmp/postfiatd | tee /tmp/inventory-ci.log
+          grep -q "mlkem_term_present: NO" /tmp/inventory-ci.log
+          grep -q "lattice_term_present: NO" /tmp/inventory-ci.log
+          grep -q "INVENTORY: OK" /tmp/inventory-ci.log
+          diff outputs/inventory.log /tmp/inventory-ci.log
+      - name: Build pinned liboqs 0.16.0 (minimal KEM build)
+        run: |
+          git clone -q --depth 1 --branch 0.16.0 \
+            https://github.com/open-quantum-safe/liboqs scripts/vendor/liboqs
+          test "$(git -C scripts/vendor/liboqs rev-parse HEAD)" = \
+            "5a1a854b0dc9f2141bdc771c555ee60c37950183"
+          cmake -S scripts/vendor/liboqs -B scripts/vendor/liboqs/build \
+            -DOQS_MINIMAL_BUILD="KEM_ml_kem_512;KEM_ml_kem_768;KEM_ml_kem_1024" \
+            -DCMAKE_BUILD_TYPE=Release
+          cmake --build scripts/vendor/liboqs/build -j4
+      - name: Negative-test smoke run (deterministic verdicts)
+        run: |
+          python3 scripts/run_negative.py 10 | tee /tmp/negative-ci.log
+          grep -q "ALL_CHECKS: OK" /tmp/negative-ci.log
+          test "$(grep -c 'set_verdict: OK' /tmp/negative-ci.log)" = "3"
+          test "$(grep -c 'sizes_match_fips203_table3: YES' /tmp/negative-ci.log)" = "3"
+          grep -q "sizes_bytes: public_key=1184 secret_key=2400 ciphertext=1088" /tmp/negative-ci.log
+          grep -q "tampered_ciphertext: trials=120 status_success=120 diverged=120 deterministic_repeat=120" /tmp/negative-ci.log
+          grep -q "wrong_key: trials=10 status_success=10 diverged=10 deterministic_repeat=10" /tmp/negative-ci.log
+          grep -q "length_gate: cases=10 rejected_before_library=10" /tmp/negative-ci.log
+          grep -q "pk_sha256_prefix=cd2a7e0e66c1cb09" /tmp/negative-ci.log
+      - name: UNMEASURED path stays honest without liboqs
+        run: |
+          mv scripts/vendor/liboqs/build /tmp/liboqs-build-bak
+          set +e
+          python3 scripts/run_negative.py 10 > /tmp/unmeasured.log 2>&1
+          code=$?
+          set -e
+          test "$code" = "2"
+          grep -q "UNMEASURED" /tmp/unmeasured.log
