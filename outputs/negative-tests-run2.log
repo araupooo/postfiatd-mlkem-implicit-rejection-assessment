@@ -1,0 +1,66 @@
+date_utc: 2026-12-13T15:32:52Z
+platform: Linux-7.0.0-56-generic-x86_64-with-glibc2.39
+machine: x86_64
+python: 3.12.3
+cc: cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+liboqs_build: present
+compile_cmd: cc -O3 -Wall -Wextra -I<liboqs>/include mlkem_negative.c <liboqs>/lib/liboqs.a -lcrypto -o mlkem_negative
+liboqs_version: 0.16.0
+scale: 1
+parameter_set: ML-KEM-512
+sizes_bytes: public_key=800 secret_key=1632 ciphertext=768 shared_secret_bytes=32
+sizes_match_fips203_table3: YES
+valid_baseline: trials=200 status_success=200 agree=200
+tamper_positions_bytes: 0 1 383 384 766 767 masks: 0x01 0x80
+tampered_ciphertext: trials=1200 status_success=1200 diverged=1200 deterministic_repeat=1200
+tampered_secret_diff_bytes: mean=31.862 min=29 max=32 of=32
+wrong_key: trials=100 status_success=100 diverged=100 deterministic_repeat=100
+constant_ciphertext: trials=100 status_success=100 diverged=100 deterministic_repeat=100
+tampered_secret_key_dk_pke: position_byte=0 trials=50 status_success=50 diverged=50
+tampered_secret_key_ek: position_byte=816 trials=50 status_success=0 diverged=50
+tampered_secret_key_h_ek: position_byte=1599 trials=50 status_success=0 diverged=50
+tampered_secret_key_z: position_byte=1631 trials=50 status_success=50 diverged=0
+z_tamper_changes_rejection_value: trials=50 changed=50
+length_gate: cases=10 rejected_before_library=10 exact_length_accepted=YES exact_length_agrees=YES
+derand_repeatable: keypair_seed_bytes=64 encaps_seed_bytes=32 pk_sha256_prefix=1326292fd244b516 ct_sha256_prefix=416defd1f2e9b750 ss_sha256_prefix=d26c5bb02fe3db40
+derand_identical: pk=YES ct=YES ss=YES decaps_agrees=YES
+set_verdict: OK
+parameter_set: ML-KEM-768
+sizes_bytes: public_key=1184 secret_key=2400 ciphertext=1088 shared_secret_bytes=32
+sizes_match_fips203_table3: YES
+valid_baseline: trials=200 status_success=200 agree=200
+tamper_positions_bytes: 0 1 543 544 1086 1087 masks: 0x01 0x80
+tampered_ciphertext: trials=1200 status_success=1200 diverged=1200 deterministic_repeat=1200
+tampered_secret_diff_bytes: mean=31.883 min=30 max=32 of=32
+wrong_key: trials=100 status_success=100 diverged=100 deterministic_repeat=100
+constant_ciphertext: trials=100 status_success=100 diverged=100 deterministic_repeat=100
+tampered_secret_key_dk_pke: position_byte=0 trials=50 status_success=50 diverged=50
+tampered_secret_key_ek: position_byte=1200 trials=50 status_success=0 diverged=50
+tampered_secret_key_h_ek: position_byte=2367 trials=50 status_success=0 diverged=50
+tampered_secret_key_z: position_byte=2399 trials=50 status_success=50 diverged=0
+z_tamper_changes_rejection_value: trials=50 changed=50
+length_gate: cases=10 rejected_before_library=10 exact_length_accepted=YES exact_length_agrees=YES
+derand_repeatable: keypair_seed_bytes=64 encaps_seed_bytes=32 pk_sha256_prefix=cd2a7e0e66c1cb09 ct_sha256_prefix=ecb06edf25d9388c ss_sha256_prefix=4d2bc59bd768b5ef
+derand_identical: pk=YES ct=YES ss=YES decaps_agrees=YES
+set_verdict: OK
+parameter_set: ML-KEM-1024
+sizes_bytes: public_key=1568 secret_key=3168 ciphertext=1568 shared_secret_bytes=32
+sizes_match_fips203_table3: YES
+valid_baseline: trials=200 status_success=200 agree=200
+tamper_positions_bytes: 0 1 783 784 1566 1567 masks: 0x01 0x80
+tampered_ciphertext: trials=1200 status_success=1200 diverged=1200 deterministic_repeat=1200
+tampered_secret_diff_bytes: mean=31.872 min=29 max=32 of=32
+wrong_key: trials=100 status_success=100 diverged=100 deterministic_repeat=100
+constant_ciphertext: trials=100 status_success=100 diverged=100 deterministic_repeat=100
+tampered_secret_key_dk_pke: position_byte=0 trials=50 status_success=50 diverged=50
+tampered_secret_key_ek: position_byte=1584 trials=50 status_success=0 diverged=50
+tampered_secret_key_h_ek: position_byte=3135 trials=50 status_success=0 diverged=50
+tampered_secret_key_z: position_byte=3167 trials=50 status_success=50 diverged=0
+z_tamper_changes_rejection_value: trials=50 changed=50
+length_gate: cases=10 rejected_before_library=10 exact_length_accepted=YES exact_length_agrees=YES
+derand_repeatable: keypair_seed_bytes=64 encaps_seed_bytes=32 pk_sha256_prefix=4aea605c0860b9b9 ct_sha256_prefix=27e71865c7e3e565 ss_sha256_prefix=1398dd31e63733d3
+derand_identical: pk=YES ct=YES ss=YES decaps_agrees=YES
+set_verdict: OK
+ALL_CHECKS: OK
+peak_child_rss_kib: 57456
+harness_exit_code: 0

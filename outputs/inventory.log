@@ -1,0 +1,55 @@
+postfiatd_head: 0085a1ff885d6a446369cf73a4430f75af22be55
+mlkem_term_hits: 0
+mlkem_term_present: NO
+lattice_term_hits: 0
+lattice_term_present: NO
+kem_term_hits: 9
+  hit: docs/consensus.md:394:The transaction type `Tx` encapsulates a single transaction under consideration
+  hit: docs/consensus.md:540:// Encapsulates the result of consensus.
+  hit: include/xrpl/ledger/CachedView.h:177:        @note This breaks encapsulation and bypasses the cache.
+  hit: src/test/app/XChain_test.cpp:47:// SEnv class - encapsulate jtx::Env to make it more user-friendly,
+  hit: src/test/app/XChain_test.cpp:50:// without encapsulating it in a curly brace block.
+  hit: src/xrpld/conditions/detail/utils.h:42:// The preamble encapsulates the DER identifier and
+  hit: src/xrpld/consensus/ConsensusTypes.h:272:/** Encapsulates the result of consensus.
+  hit: src/xrpld/rpc/handlers/BookOffers.cpp:41:    //             and encapsulated into a function.
+  hit: src/xrpld/rpc/handlers/Reservations.cpp:43:    // Returning JSON from every function ruins any attempt to encapsulate
+kem_term_present: YES
+keytype_enum:
+  include/xrpl/protocol/KeyType.h:28:enum class KeyType {
+  include/xrpl/protocol/KeyType.h-29-    secp256k1 = 0,
+  include/xrpl/protocol/KeyType.h-30-    ed25519 = 1,
+  include/xrpl/protocol/KeyType.h-31-};
+verify_callsites: 3
+  src/libxrpl/protocol/PublicKey.cpp:275:        return secp256k1_ecdsa_verify(
+  src/libxrpl/protocol/PublicKey.cpp:281:    return secp256k1_ecdsa_verify(
+  src/libxrpl/protocol/PublicKey.cpp:311:            return ed25519_sign_open(
+sign_callsites: 3
+  src/libxrpl/protocol/SecretKey.cpp:237:    if (secp256k1_ecdsa_sign(
+  src/libxrpl/protocol/SecretKey.cpp:265:            ed25519_sign(
+  src/libxrpl/protocol/SecretKey.cpp:275:            if (secp256k1_ecdsa_sign(
+publickey_type_dispatch: 2
+  include/xrpl/protocol/PublicKey.h:230:publicKeyType(Slice const& slice);
+  src/libxrpl/protocol/PublicKey.cpp:224:publicKeyType(Slice const& slice)
+secret_erasure: 6
+  src/libxrpl/protocol/SecretKey.cpp:111:            secure_erase(buf.data(), buf.size());
+  src/libxrpl/protocol/SecretKey.cpp:170:                secure_erase(buf.data(), buf.size());
+  src/libxrpl/protocol/SecretKey.cpp:304:    secure_erase(buf, sizeof(buf));
+  src/libxrpl/protocol/SecretKey.cpp:53:    secure_erase(buf_, sizeof(buf_));
+  src/libxrpl/protocol/Seed.cpp:46:    secure_erase(buf_.data(), buf_.size());
+  src/libxrpl/protocol/Seed.cpp:71:    secure_erase(buffer.data(), buffer.size());
+memcmp_equality: 7
+  include/xrpl/basics/Buffer.h:228:    return std::memcmp(lhs.data(), rhs.data(), lhs.size()) == 0;
+  include/xrpl/basics/Slice.h:213:    return std::memcmp(lhs.data(), rhs.data(), lhs.size()) == 0;
+  include/xrpl/protocol/PublicKey.h:141:    return std::memcmp(lhs.data(), rhs.data(), rhs.size()) == 0;
+  include/xrpl/protocol/SecretKey.h:104:        std::memcmp(lhs.data(), rhs.data(), rhs.size()) == 0;
+  src/test/basics/Buffer_test.cpp:70:        BEAST_EXPECT(std::memcmp(b3.data(), data, b3.size()) == 0);
+  src/test/nodestore/import_test.cpp:412:                        std::memcmp(check.first, clean.get(), size) == 0);
+  src/xrpld/nodestore/detail/codec.h:247:                if (std::memcmp(h, zero32(), 32) == 0)
+tls_context_setup: 6
+  src/libxrpl/basics/make_SSLContext.cpp:241:    if (SSL_CTX_use_certificate(ctx, defaultCert) <= 0)
+  src/libxrpl/basics/make_SSLContext.cpp:242:        LogicError("SSL_CTX_use_certificate failed");
+  src/libxrpl/basics/make_SSLContext.cpp:300:                    if (SSL_CTX_use_certificate(ssl, x) != 1)
+  src/libxrpl/basics/make_SSLContext.cpp:365:            SSL_CTX_set_cipher_list(c->native_handle(), cipherList.c_str());
+  src/libxrpl/basics/make_SSLContext.cpp:367:        LogicError("SSL_CTX_set_cipher_list failed");
+  src/libxrpl/basics/make_SSLContext.cpp:375:    SSL_CTX_set_options(c->native_handle(), SSL_OP_NO_RENEGOTIATION);
+INVENTORY: OK
