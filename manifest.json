@@ -1,0 +1,74 @@
+{
+  "pack": "mlkem-implicit-rejection-assessment",
+  "postfiatd_commit": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "liboqs_version": "0.16.0",
+  "liboqs_commit": "5a1a854b0dc9f2141bdc771c555ee60c37950183",
+  "specification": "NIST FIPS 203",
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "0632169f43756048edf934e3ba2d9a57b19cba53b4b8d0b65543b99e000580d6",
+      "bytes": 2748
+    },
+    {
+      "path": "README.md",
+      "sha256": "06b317b64b60289a610ae027567373774eb8353a853571f7522d33fe4f7276db",
+      "bytes": 4965
+    },
+    {
+      "path": "claim-evidence-index.md",
+      "sha256": "29574f697a78daf907950f80c7e1ae9908d3399028e8c58bf7e641219e12ee82",
+      "bytes": 5024
+    },
+    {
+      "path": "docs/findings-remediation.md",
+      "sha256": "82b719c534c30a8f7fed25c353a9f5ecbdc2e921257810558abb6fa91f215630",
+      "bytes": 5861
+    },
+    {
+      "path": "docs/source-inventory.md",
+      "sha256": "27f21d571f4bd08179280502e0cce9b277d5d26d460e66fa18ae6627337b6b6a",
+      "bytes": 5980
+    },
+    {
+      "path": "fresh-clone-repro.md",
+      "sha256": "a0157fce9c5355c08375634bd54b8fca98b4d5851caba24b7308a66489851631",
+      "bytes": 2659
+    },
+    {
+      "path": "outputs/inventory.log",
+      "sha256": "c9730755bbf8bf5784526cc1947fe513de92b3f2fdaa28b39fed06fea87db94f",
+      "bytes": 3913
+    },
+    {
+      "path": "outputs/negative-tests-run2.log",
+      "sha256": "921fe4a4fd6c66c51d3b14c681cce50e14d77136da50b2b4cc54080aa5893569",
+      "bytes": 4307
+    },
+    {
+      "path": "outputs/negative-tests.log",
+      "sha256": "91afb66fd0ebf73eeac51e6fd71a4d9dabce87cc1fc26e9b6b9f9bcf08b763ee",
+      "bytes": 4307
+    },
+    {
+      "path": "scripts/inventory.py",
+      "sha256": "1a9fca01bc49050b9f3784b1ed52b2c40d2186c6e4803531e4751f982d70cb08",
+      "bytes": 2364
+    },
+    {
+      "path": "scripts/mlkem_negative.c",
+      "sha256": "9e769c3c3e687c78a9c1972177c169b5c6859e19e56203fbd54b97b53592129d",
+      "bytes": 18904
+    },
+    {
+      "path": "scripts/run_negative.py",
+      "sha256": "98785af35c16fbdc41c427273c4d086e45efbc17d104bce7c3bbcb1da3a605ef",
+      "bytes": 2721
+    },
+    {
+      "path": "scripts/verify_digests.py",
+      "sha256": "9e6e44bff711008189fb1369a6e5f4f514b412043a0a534f47120d3c2eb01c45",
+      "bytes": 1165
+    }
+  ]
+}
